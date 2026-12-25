@@ -1,190 +1,151 @@
-# DeployX – Project Requirements Document (PRD)
-
-**Project Name:** DeployX  
-**Project Type:** DevOps Deployment and Monitoring Platform  
-**Version:** 1.0  
-**Status:** Initial Planning
-
----
+﻿# DeployX - Project Requirements Document
 
 ## 1. Project Overview
+DeployX is a web-based DevOps Deployment and Monitoring Platform.
+It helps developers manage projects, configure deployments, execute deployment workflows, and monitor application health from a centralized dashboard.
 
-DeployX is a web-based DevOps Deployment and Monitoring Platform that allows developers to manage projects, trigger deployments, monitor application health, view deployment logs and track deployment history through a centralized dashboard.
-
-The platform will initially support simulated deployments and later integrate real Docker-based deployments.
+The initial version uses a simulated deployment engine. Real Docker-based deployment will be introduced in a later development phase.
 
 ## 2. Problem Statement
+Developers often use separate tools to manage projects, deployments, deployment history, and application monitoring.
 
-Developers often use multiple tools to manage deployments, check application health and troubleshoot deployment failures.
-
-DeployX aims to centralize these operations into a single platform, making deployment management easier and more organized.
+DeployX aims to provide a centralized platform to manage these activities through one interface.
 
 ## 3. Project Objectives
-
-- Provide centralized project management.
-- Automate deployment workflows.
-- Track deployment status in real time.
-- Maintain deployment history and logs.
-- Monitor application health.
-- Support simulated and real Docker deployments.
-- Demonstrate practical DevOps concepts.
+- Provide secure user authentication.
+- Allow users to create and manage projects.
+- Store project deployment configurations.
+- Trigger and track deployments.
+- Maintain deployment history.
+- Display deployment logs and statuses.
+- Provide basic application health monitoring.
+- Introduce real Docker deployment in a future phase.
 
 ## 4. Target Users
-
 - Software developers.
 - DevOps engineers.
-- Students learning cloud and DevOps.
-- Small development teams.
+- Development teams.
+- Students learning CI/CD and deployment workflows.
 
 ## 5. Functional Requirements
 
-### 5.1 User Authentication
-
+### FR-01: Authentication
 - Users can register.
 - Users can log in and log out.
 - Passwords must be securely hashed.
-- Protected resources require authentication.
+- Protected resources must require authentication.
 
-### 5.2 Project Management
-
+### FR-02: Project Management
 - Users can create projects.
 - Users can view their projects.
-- Users can update project information.
+- Users can update project details.
 - Users can delete their projects.
-- Projects can store Git repository information.
+- Users can access only their authorized projects.
 
-### 5.3 Deployment Management
+### FR-03: Deployment Configuration
+- Users can configure deployment settings.
+- Each deployment must be associated with a project.
+- Configuration must support the initial simulation engine.
+- Future versions may support Docker-specific settings.
 
-- Users can trigger deployments.
-- Users can select a deployment execution mode.
-- The platform initially supports simulation.
-- Docker deployment will be added in a later phase.
-- Each deployment has a unique identifier.
-- Users can view deployment status and logs.
-- Deployment history is maintained.
+### FR-04: Deployment Management
+- Users can trigger a deployment.
+- Each deployment receives a unique identifier.
+- The system records deployment start and completion times.
+- Deployment status must be tracked.
+- Users can view deployment history.
 
-### 5.4 Deployment Lifecycle
+### FR-05: Deployment Logs
+- Each deployment can have multiple log entries.
+- Logs include timestamps and severity levels.
+- Users can view logs for a particular deployment.
 
-A deployment follows these states:
-
-- PENDING
-- RUNNING
-- SUCCESS
-- FAILED
-
-### 5.5 Monitoring
-
-- Display application health status.
-- Display CPU and memory metrics when available.
-- Display basic application availability.
-- Provide simulated metrics during the initial MVP.
-
-### 5.6 Dashboard
-
-Display:
-
-- Total projects.
-- Total deployments.
-- Successful deployments.
-- Failed deployments.
-- Recent deployment activity.
-- Application health overview.
+### FR-06: Monitoring
+- Display deployment health information.
+- Display basic application status.
+- Show deployment success and failure information.
+- Future versions can integrate CPU, memory, and container metrics.
 
 ## 6. Non-Functional Requirements
 
 ### Security
-- Use secure password hashing.
-- Validate user inputs.
-- Protect private API endpoints.
-- Enforce project ownership.
-- Restrict Docker execution permissions.
+- Hash passwords using a secure password-hashing algorithm.
+- Validate incoming API requests.
+- Protect private routes.
+- Enforce ownership checks.
+- Never expose secrets or credentials in logs.
 
 ### Performance
-- Optimize database queries.
-- Avoid unnecessary API requests.
-- Support efficient deployment status retrieval.
+- Use pagination for deployment history.
+- Avoid unnecessary database queries.
+- Keep API responses predictable.
 
 ### Maintainability
 - Use modular backend architecture.
-- Follow consistent naming conventions.
-- Separate business logic from API controllers.
-- Maintain technical documentation.
+- Separate business logic from HTTP controllers.
+- Use TypeScript.
+- Maintain clear documentation.
 
 ### Reliability
-- Handle deployment failures.
-- Maintain structured logs.
-- Validate deployment state transitions.
-- Handle unexpected server errors.
+- Handle application errors centrally.
+- Maintain deployment execution records.
+- Do not mark failed deployments as successful.
 
 ## 7. Technology Stack
 
-| Component | Technology |
-|---|---|
-| Frontend | React |
-| Language | TypeScript |
-| Build Tool | Vite |
-| Backend | Node.js + Express |
-| Database | PostgreSQL |
-| ORM | Prisma |
-| Containerization | Docker |
-| Version Control | Git + GitHub |
+Frontend:
+- React
+- TypeScript
+- Vite
+- React Router
+- Axios
 
-## 8. Deployment Strategy
+Backend:
+- Node.js
+- Express.js
+- TypeScript
 
-### Phase 1: Simulation
+Database:
+- PostgreSQL
+- Prisma ORM
 
-- Simulate deployment stages.
-- Generate deployment logs.
-- Update deployment statuses.
-- Store deployment history.
+Development:
+- Git
+- GitHub
+- VS Code
+- Postman
 
-### Phase 2: Docker Integration
+Future deployment integration:
+- Docker
+- Docker Compose
+- CI/CD integration
 
-- Build Docker images.
-- Create and manage containers.
-- Capture container logs.
-- Track container health.
-- Handle deployment failures and cleanup.
+## 8. Project Scope
 
-Both execution modes will use a common deployment interface.
+### Initial Version (MVP)
+- Authentication
+- Project management
+- Deployment configuration
+- Simulated deployments
+- Deployment history
+- Deployment logs
+- Basic monitoring dashboard
 
-## 9. MVP Scope
+### Future Enhancements
+- Real Docker deployments
+- GitHub repository integration
+- CI/CD pipeline automation
+- Container monitoring
+- Notifications
+- Team collaboration
+- Role-based access control
 
-The first release will include:
-
-1. User authentication.
-2. Project management.
-3. Simulated deployments.
-4. Deployment history.
-5. Deployment logs.
-6. Basic monitoring dashboard.
-
-Real Docker integration will follow the MVP.
-
-## 10. Future Enhancements
-
-- GitHub repository integration.
-- Webhook-based deployments.
-- CI/CD pipeline integration.
-- Cloud deployment.
-- Multiple environments.
-- Email notifications.
-- Advanced monitoring and alerting.
-
-## 11. Success Criteria
-
-The initial MVP will be considered successful when:
-
-- Users can register and authenticate.
-- Users can manage their own projects.
-- Users can trigger simulated deployments.
-- Deployment statuses update correctly.
-- Deployment logs are stored and retrievable.
-- Deployment history is displayed.
-- The dashboard displays meaningful project and deployment statistics.
-
----
-
-**Document:** PROJECT_REQUIREMENTS.md  
-**Project:** DeployX  
-**Version:** 1.0
+## 9. MVP Acceptance Criteria
+The MVP is considered functional when:
+1. A user can register and log in.
+2. A user can create and manage projects.
+3. A user can trigger a simulated deployment.
+4. Deployment status is saved in PostgreSQL.
+5. Deployment logs can be viewed.
+6. Deployment history is available.
+7. Users cannot access other users' private projects.
